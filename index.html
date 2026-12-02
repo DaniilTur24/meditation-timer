@@ -54,12 +54,28 @@
       position: fixed;
       top: 20px;
       right: 70px;
-      height: 130px;
-      width: auto;
+      height: 115px;
       z-index: 5;
       pointer-events: none;
       user-select: none;
+    }
+
+    #logo img {
+      display: block;
+      height: 100%;
+      width: auto;
       -webkit-user-drag: none;
+    }
+
+    /* The sunburst is made of thin grey lines that wash out on the sky:
+       overlay a darkened, thickened copy of only the left part of the logo. */
+    #logo .logo-sun {
+      position: absolute;
+      top: 0;
+      left: 0;
+      filter: brightness(0.7) contrast(1.25) drop-shadow(0 0 0.4px #000);
+      -webkit-mask-image: linear-gradient(to right, #000 35.5%, transparent 35.5%);
+      mask-image: linear-gradient(to right, #000 35.5%, transparent 35.5%);
     }
 
     @media (max-width: 560px) {
@@ -367,7 +383,10 @@
 
   <div id="bg"></div>
   <div id="vignette"></div>
-  <img id="logo" src="logo.png" alt="Meditation Utopia — Spiritual Academy" draggable="false">
+  <div id="logo">
+    <img src="logo.png" alt="Meditation Steps — Spiritual Academy" draggable="false">
+    <img class="logo-sun" src="logo.png" alt="" aria-hidden="true" draggable="false">
+  </div>
 
   <div id="center">
     <div id="modeLabel">Baba Nam Kevalam</div>
